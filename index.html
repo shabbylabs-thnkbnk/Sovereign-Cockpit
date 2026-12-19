@@ -849,7 +849,13 @@ lucide.createIcons({icons});\``);if(typeof d>"u")throw new Error("`createIcons()
       }
     }
   </style>
- </head>
+   <link rel="icon" type="image/png" href="icon-192.png">
+   <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <meta name="theme-color" content="#0c1214">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+</head>
  <body>
   <div class="page-grid">
    <!-- HEADER & SPINE -->
@@ -3378,5 +3384,10 @@ function Jd(){var a=document.querySelector("script[data-api-capabilities]")?.get
 
     document.addEventListener(`DOMContentLoaded`, initApp);
   </script>
- </body>
+ <script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
+}
+</script>
+</body>
 </html>
