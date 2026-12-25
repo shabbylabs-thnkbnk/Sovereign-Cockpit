@@ -849,7 +849,6 @@ lucide.createIcons({icons});\``);if(typeof d>"u")throw new Error("`createIcons()
       }
     }
   </style>
-   <link rel="icon" type="image/png" href="icon-192.png">
    <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icon-192.png">
   <meta name="theme-color" content="#0c1214">
@@ -881,7 +880,7 @@ lucide.createIcons({icons});\``);if(typeof d>"u")throw new Error("`createIcons()
        <div class="p-step-top">
         <span class="data-label">I · Pre-Flight</span> <span class="status-chip chip-cyan" id="badge-p-preview">Active</span>
        </div> 
-       <span class="p-step-name">Preview</span> <span class="p-step-meta">Panels 1–2 · OTF Regime Map</span> 
+       <span class="p-step-name">Preview</span> <span class="p-step-meta">Panels 1–2 · Regime + Proof</span> 
       </button> <button type="button" class="p-step-btn" data-phase="prepare" onclick="selectMasterPhase('prepare', 'sec-preflight')"> 
        <div class="p-step-top">
         <span class="data-label">II · Pre-Flight</span> <span class="status-chip chip-amber" id="badge-p-prepare">Pending</span>
@@ -1006,18 +1005,6 @@ lucide.createIcons({icons});\``);if(typeof d>"u")throw new Error("`createIcons()
       </div>
       <div class="field-row">
        <div class="field-group" style="flex: 1 1 160px;">
-        <label class="field-label" for="input-total-capital">Total Capital (Custodial $)</label> <input type="number" id="input-total-capital" class="input-ctrl" value="2000" min="0" step="1000" oninput="onTotalCapitalChange(this.value)">
-       </div>
-       <div class="field-group" style="flex: 1 1 110px;">
-        <label class="field-label" for="input-allocation-pct">Allocation % (Live Tranche)</label> <input type="number" id="input-allocation-pct" class="input-ctrl" value="100" min="0" max="100" step="1" oninput="onAllocationPctChange(this.value)">
-       </div>
-       <button type="button" class="btn btn-primary btn-sm" id="btn-apply-allocation" onclick="applyAllocation()">Set Anchor → $2,000.00</button>
-      </div>
-      <div class="field-row" style="gap: var(--space-xs);">
-       <span class="data-label" id="allocation-readout" style="width: 100%;">Working Base: $2,000.00  ·  Reserve held back: $0.00 (0% of $2,000.00)</span>
-      </div>
-      <div class="field-row">
-       <div class="field-group" style="flex: 1 1 160px;">
         <label class="field-label" for="input-start-equity">Session Start Equity (Row 3 Anchor $)</label> <input type="number" id="input-start-equity" class="input-ctrl" value="2000" min="100" step="50" oninput="onStartEquityChange(this.value)">
        </div>
        <div class="field-group" style="flex: 1 1 160px;">
@@ -1102,7 +1089,7 @@ lucide.createIcons({icons});\``);if(typeof d>"u")throw new Error("`createIcons()
     <div class="section-header-row">
      <div>
       <h2 class="section-heading">Phase 2 · 5-Panel Cockpit Permission Gate &amp; AMT Regime Selector</h2>
-      <p class="muted-copy">Four panels govern context and self; only one governs the market. A chart setup never overrides the gate. Classify regime via One Time Framing before choosing a blueprint.</p>
+      <p class="muted-copy">Classify the macro regime and prove it across assets before any setup. Self-Awareness and Risk govern you; only the Strategy panel touches the market, and a chart setup never overrides the gate. One Time Framing sets the intraday condition, not the regime.</p>
      </div>
      <button type="button" class="btn btn-sm" onclick="clearAllPanelsQuick()">Clear All 5 Panels (Audit Verified)</button>
     </div>
@@ -1664,16 +1651,16 @@ function Jd(){var a=document.querySelector("script[data-api-capabilities]")?.get
       {
         id: `p1`,
         num: `Panel 1`,
-        name: `Notepad · Top-Down`,
-        role: `Market Context`,
-        desc: `Macro-to-intraday alignment, Leg-In → Base → Leg-Out zones mapped, overnight recap.`
+        name: `News / World`,
+        role: `Regime`,
+        desc: `Macro regime named and cross-checked to its panel quadrant; what the market has priced identified. Catalyst windows (FOMC, CPI, NFP, PPI) and the Fed dual-mandate filter mapped. No clear read \u2192 smaller size, or stand aside.`
       },
       {
         id: `p2`,
         num: `Panel 2`,
-        name: `News / World`,
-        role: `Volatility Window`,
-        desc: `FOMC, CPI, NFP, PPI windows mapped. Fed dual-mandate filter applied.`
+        name: `Proof`,
+        role: `Cross-Asset Confirmation`,
+        desc: `Correlating assets read across the Weather Map \u2014 do the charts agree the market is pricing what I suspect? Mixed or opposed \u2192 stop, or back to Regime.`
       },
       {
         id: `p3`,
@@ -1686,15 +1673,15 @@ function Jd(){var a=document.querySelector("script[data-api-capabilities]")?.get
         id: `p4`,
         num: `Panel 4`,
         name: `Strategy / Whiteboard`,
-        role: `Regime & Sandwich`,
-        desc: `OTF regime classified (Balance/Imbalance) and anchored in intraday middle.`
+        role: `Technical Gameplan & Asset Selection`,
+        desc: `Cleanest asset to express the idea chosen. Macro-to-intraday alignment, Leg-In \u2192 Base \u2192 Leg-Out zones mapped, overnight recap. OTF auction condition (Balance/Imbalance) anchored; entry and invalidation level set.`
       },
       {
         id: `p5`,
         num: `Panel 5`,
         name: `Risk Card`,
-        role: `Equity Boundaries`,
-        desc: `Row 3 Anchor locked (B4 Red Line & C4 Green Zone set). Fleet copier verified.`
+        role: `Equity Boundaries & Execution`,
+        desc: `Row 3 Anchor locked (B4 Red Line & C4 Green Zone set); fleet copier verified. Executing the written plan only \u2014 no deviation.`
       }
     ];
 
@@ -1804,8 +1791,6 @@ function Jd(){var a=document.querySelector("script[data-api-capabilities]")?.get
       roca: { r: false, o: false, c: false, a: false },
       startEquity: 2000,
       liveEquity: 2000,
-      totalCapital: 2000,
-      allocationPct: 100,
       fleetAccounts: 10,
       panels: { p1: false, p2: false, p3: false, p4: false, p5: false },
       otfState: `balance`,
@@ -1955,55 +1940,6 @@ function Jd(){var a=document.querySelector("script[data-api-capabilities]")?.get
       const liveEl = document.getElementById(`input-live-equity`);
       if (startEl) startEl.value = startVal;
       if (liveEl) liveEl.value = liveVal;
-      updateAllViews();
-      persistState();
-    }
-
-    // === Allocation Layer ===
-    // Total Capital x Allocation % = Working Base. The Working Base becomes the
-    // Day Anchor (and opening Live Equity). The frozen C/B/A/skew/loss/win
-    // percentages run against the Working Base, never the full custodial balance.
-    function computeWorkingBase() {
-      const total = Math.max(0, Number(appState.totalCapital) || 0);
-      const pct = Math.min(100, Math.max(0, Number(appState.allocationPct) || 0));
-      return total * (pct / 100);
-    }
-
-    function renderAllocationReadout() {
-      const total = Math.max(0, Number(appState.totalCapital) || 0);
-      const pct = Math.min(100, Math.max(0, Number(appState.allocationPct) || 0));
-      const base = computeWorkingBase();
-      const reserve = Math.max(0, total - base);
-      const readout = document.getElementById(`allocation-readout`);
-      if (readout) {
-        readout.textContent = `Working Base: ${formatUsd(base)}  ·  Reserve held back: ${formatUsd(reserve)} (${(100 - pct).toFixed(0)}% of ${formatUsd(total)})`;
-      }
-      const btn = document.getElementById(`btn-apply-allocation`);
-      if (btn) btn.textContent = `Set Anchor → ${formatUsd(base)}`;
-    }
-
-    function onTotalCapitalChange(val) {
-      const num = parseFloat(val);
-      appState.totalCapital = Number.isFinite(num) && num >= 0 ? num : 0;
-      renderAllocationReadout(); // preview only — anchor changes on Set Anchor
-      persistState();
-    }
-
-    function onAllocationPctChange(val) {
-      const num = parseFloat(val);
-      appState.allocationPct = Number.isFinite(num) ? Math.min(100, Math.max(0, num)) : 0;
-      renderAllocationReadout(); // preview only — anchor changes on Set Anchor
-      persistState();
-    }
-
-    function applyAllocation() {
-      const base = computeWorkingBase();
-      appState.startEquity = base;
-      appState.liveEquity = base;
-      const startEl = document.getElementById(`input-start-equity`);
-      const liveEl = document.getElementById(`input-live-equity`);
-      if (startEl) startEl.value = base;
-      if (liveEl) liveEl.value = base;
       updateAllViews();
       persistState();
     }
@@ -2449,8 +2385,6 @@ function Jd(){var a=document.querySelector("script[data-api-capabilities]")?.get
         [`roca-o`, appState.roca.o, `checked`],
         [`roca-c`, appState.roca.c, `checked`],
         [`roca-a`, appState.roca.a, `checked`],
-        [`input-total-capital`, appState.totalCapital, `value`],
-        [`input-allocation-pct`, appState.allocationPct, `value`],
         [`input-start-equity`, appState.startEquity, `value`],
         [`input-live-equity`, appState.liveEquity, `value`],
         [`input-fleet-accounts`, appState.fleetAccounts, `value`],
@@ -2472,7 +2406,6 @@ function Jd(){var a=document.querySelector("script[data-api-capabilities]")?.get
       });
       const actVal = document.getElementById(`activation-val`);
       if (actVal) actVal.textContent = String(appState.activationLevel);
-      renderAllocationReadout();
     }
 
     function getGateStatus() {
