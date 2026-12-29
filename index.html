@@ -866,6 +866,7 @@ lucide.createIcons({icons});\``);if(typeof d>"u")throw new Error("`createIcons()
       .col-skew { border-right: 2px solid color-mix(in srgb, var(--data-4) 45%, transparent); }
           tr.row-muted td { color: var(--on-surface-variant) !important; font-weight: 400 !important; background: transparent !important; border-color: var(--outline-variant) !important; }
       tr.row-muted td strong { color: var(--on-surface-variant) !important; font-weight: 500 !important; }
+          #sec-strategy.engine-collapsed > *:not(.section-header-row) { display: none; }
     </style>
  </head>
  <body>
@@ -1202,7 +1203,7 @@ lucide.createIcons({icons});\``);if(typeof d>"u")throw new Error("`createIcons()
       <h2 class="section-heading">Technical Engine · ATR-Calibrated BBSB, 44R Confluence &amp; Stacked Stochastics</h2>
       <p class="muted-copy">Bernd sets macro why &amp; where, Steve bridges intraday timing, and John times order-flow execution. Scale range bars by each asset’s own ATR.</p>
      </div>
-     <span class="status-chip chip-cyan" id="tech-readiness-chip">NQ · 132R / 44R Baseline</span>
+     <div style="display:flex;align-items:center;gap:var(--space-sm);"><span class="status-chip chip-cyan" id="tech-readiness-chip">NQ · 132R / 44R Baseline</span> <button type="button" class="btn btn-sm" id="btn-toggle-engine" onclick="toggleEngineSection()" title="Minimize or maximize the Technical Engine" style="display:inline-flex;align-items:center;gap:5px;"><span id="engine-chevron" style="display:inline-flex;align-items:center;"></span><span id="engine-toggle-label">Minimize</span></button></div>
     </div>
     <div class="grid-2-rev">
      <!-- ATR-Calibrated BBSB & 44R 7 Confluence -->
@@ -1818,6 +1819,7 @@ function Jd(){var a=document.querySelector("script[data-api-capabilities]")?.get
       liveEquity: 2000,
       anchorLocked: false,
       anchorHidden: false,
+      engineCollapsed: false,
       totalCapital: 2000,
       allocationPct: 100,
       fleetAccounts: 10,
@@ -1976,6 +1978,22 @@ function Jd(){var a=document.querySelector("script[data-api-capabilities]")?.get
       var label = document.getElementById('anchor-eye-label');
       if (icon) { icon.innerHTML = appState.anchorHidden ? '<i data-lucide="eye-off" width="14" height="14"></i>' : '<i data-lucide="eye" width="14" height="14"></i>'; }
       if (label) { label.textContent = appState.anchorHidden ? 'Show anchor' : 'Hide anchor'; }
+      if (window.lucide && typeof window.lucide.createIcons === 'function') { window.lucide.createIcons(); }
+    }
+
+    function toggleEngineSection() {
+      appState.engineCollapsed = !appState.engineCollapsed;
+      updateEngineToggle();
+      persistState();
+    }
+
+    function updateEngineToggle() {
+      var sec = document.getElementById('sec-strategy');
+      var chev = document.getElementById('engine-chevron');
+      var label = document.getElementById('engine-toggle-label');
+      if (sec) { sec.classList.toggle('engine-collapsed', !!appState.engineCollapsed); }
+      if (chev) { chev.innerHTML = appState.engineCollapsed ? '<i data-lucide="chevron-down" width="15" height="15"></i>' : '<i data-lucide="chevron-up" width="15" height="15"></i>'; }
+      if (label) { label.textContent = appState.engineCollapsed ? 'Maximize' : 'Minimize'; }
       if (window.lucide && typeof window.lucide.createIcons === 'function') { window.lucide.createIcons(); }
     }
 
@@ -2696,8 +2714,8 @@ function Jd(){var a=document.querySelector("script[data-api-capabilities]")?.get
           <tr>
             <td><strong>Live Engine</strong><div class="kpi-sub">Scales with current equity</div></td>
             <td class="num-col text-cyan">${formatUsd(liveEq)}</td>
-            <td class="num-col">${formatUsd(r2Loss)}</td>
-            <td class="num-col">${formatUsd(r2Win)}</td>
+            <td class="num-col">${formatUsd(r3Loss)}</td>
+            <td class="num-col">${formatUsd(r3Win)}</td>
             <td class="num-col col-c">${formatUsd(r2C)}</td>
             <td class="num-col col-b">${formatUsd(r2B)}</td>
             <td class="num-col col-a">${formatUsd(r2A)}</td>
@@ -3415,6 +3433,7 @@ function Jd(){var a=document.querySelector("script[data-api-capabilities]")?.get
       }
 
       updateAnchorToggle();
+      updateEngineToggle();
 
       if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
         window.notebookAppApi.notifyAppReady();
