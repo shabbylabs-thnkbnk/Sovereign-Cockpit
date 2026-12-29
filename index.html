@@ -1014,7 +1014,7 @@ lucide.createIcons({icons});\``);if(typeof d>"u")throw new Error("`createIcons()
         <h3 class="subhead">The 7-Column Risk Calculator Card</h3>
         <span class="data-label">Live Engine scales wins · Anchor and Airlock cap risk</span>
        </div>
-       <span class="status-chip chip-cyan" id="risk-anchor-badge">Anchor: $2,000.00</span>
+       <div style="display:flex;align-items:center;gap:var(--space-sm);"><span class="status-chip chip-cyan" id="risk-anchor-badge">Anchor: $2,000.00</span> <button type="button" class="btn btn-sm" id="btn-toggle-anchor" onclick="toggleAnchorRow()" title="Show or hide the Day Anchor reference row" style="display:inline-flex;align-items:center;gap:5px;"><span id="anchor-eye-icon" style="display:inline-flex;align-items:center;"></span><span id="anchor-eye-label">Hide anchor</span></button></div>
       </div>
       <div class="field-row">
        <div class="field-group" style="flex: 1 1 160px;">
@@ -1817,6 +1817,7 @@ function Jd(){var a=document.querySelector("script[data-api-capabilities]")?.get
       startEquity: 2000,
       liveEquity: 2000,
       anchorLocked: false,
+      anchorHidden: false,
       totalCapital: 2000,
       allocationPct: 100,
       fleetAccounts: 10,
@@ -1961,6 +1962,21 @@ function Jd(){var a=document.querySelector("script[data-api-capabilities]")?.get
       appState.anchorLocked = true;
       updateAllViews();
       persistState();
+    }
+
+    function toggleAnchorRow() {
+      appState.anchorHidden = !appState.anchorHidden;
+      updateAnchorToggle();
+      updateAllViews();
+      persistState();
+    }
+
+    function updateAnchorToggle() {
+      var icon = document.getElementById('anchor-eye-icon');
+      var label = document.getElementById('anchor-eye-label');
+      if (icon) { icon.innerHTML = appState.anchorHidden ? '<i data-lucide="eye-off" width="14" height="14"></i>' : '<i data-lucide="eye" width="14" height="14"></i>'; }
+      if (label) { label.textContent = appState.anchorHidden ? 'Show anchor' : 'Hide anchor'; }
+      if (window.lucide && typeof window.lucide.createIcons === 'function') { window.lucide.createIcons(); }
     }
 
     function applyRiskPreset(startVal, liveVal) {
@@ -2667,7 +2683,7 @@ function Jd(){var a=document.querySelector("script[data-api-capabilities]")?.get
       const tbody = document.getElementById(`risk-card-tbody`);
       if (tbody) {
         tbody.innerHTML = `
-          <tr class="${appState.anchorLocked ? 'row-muted' : ''}">
+          ${appState.anchorHidden ? '' : `<tr class="${appState.anchorLocked ? 'row-muted' : ''}">
             <td><strong>Day Anchor</strong><div class="kpi-sub">Frozen at session open · reference</div></td>
             <td class="num-col">${formatUsd(startEq)}</td>
             <td class="num-col text-error">${formatUsd(r3Loss)}</td>
@@ -2676,7 +2692,7 @@ function Jd(){var a=document.querySelector("script[data-api-capabilities]")?.get
             <td class="num-col col-b">${formatUsd(r3B)}</td>
             <td class="num-col col-a">${formatUsd(r3A)}</td>
             <td class="num-col col-skew">${formatUsd(r3Skew)}</td>
-          </tr>
+          </tr>`}
           <tr>
             <td><strong>Live Engine</strong><div class="kpi-sub">Scales with current equity</div></td>
             <td class="num-col text-cyan">${formatUsd(liveEq)}</td>
@@ -3397,6 +3413,8 @@ function Jd(){var a=document.querySelector("script[data-api-capabilities]")?.get
       if (window.lucide && typeof window.lucide.createIcons === `function`) {
         window.lucide.createIcons();
       }
+
+      updateAnchorToggle();
 
       if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
         window.notebookAppApi.notifyAppReady();
