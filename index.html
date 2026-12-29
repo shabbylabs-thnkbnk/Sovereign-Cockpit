@@ -855,7 +855,18 @@ lucide.createIcons({icons});\``);if(typeof d>"u")throw new Error("`createIcons()
         scroll-behavior: auto !important;
       }
     }
-  </style>
+  
+      /* --- Graded trade columns: color-coded for fast reading during operation --- */
+      .col-c, .col-b, .col-a, .col-skew { font-weight: 700; }
+      .col-c    { color: var(--data-1); background: color-mix(in srgb, var(--data-1) 10%, transparent); }
+      .col-b    { color: var(--data-2); background: color-mix(in srgb, var(--data-2) 10%, transparent); }
+      .col-a    { color: var(--data-3); background: color-mix(in srgb, var(--data-3) 10%, transparent); }
+      .col-skew { color: var(--data-4); background: color-mix(in srgb, var(--data-4) 10%, transparent); }
+      .col-c    { border-left: 2px solid color-mix(in srgb, var(--data-1) 45%, transparent); }
+      .col-skew { border-right: 2px solid color-mix(in srgb, var(--data-4) 45%, transparent); }
+          tr.row-muted td { color: var(--on-surface-variant) !important; font-weight: 400 !important; background: transparent !important; border-color: var(--outline-variant) !important; }
+      tr.row-muted td strong { color: var(--on-surface-variant) !important; font-weight: 500 !important; }
+    </style>
  </head>
  <body>
   <div class="page-grid">
@@ -915,7 +926,7 @@ lucide.createIcons({icons});\``);if(typeof d>"u")throw new Error("`createIcons()
       <span class="data-label">AMT Regime &amp; Blueprint</span> <span class="metric-value kpi-hero-num" id="kpi-regime-status">Balance · Blueprint A</span> <span class="kpi-sub" id="kpi-regime-detail">OTF Non-Trend · Failed-Auction Fade</span>
      </div>
      <div class="kpi-tile">
-      <span class="data-label">Risk Card Boundaries (Row 3/4)</span> <span class="metric-value kpi-hero-num" id="kpi-equity-display">$2,000.00</span> <span class="kpi-sub" id="kpi-airlock-bounds">Red Line $1,669 · Green Zone $2,444</span>
+      <span class="data-label">Risk Card Boundaries (Anchor + Airlock)</span> <span class="metric-value kpi-hero-num" id="kpi-equity-display">$2,000.00</span> <span class="kpi-sub" id="kpi-airlock-bounds">Red Line $1,669 · Green Zone $2,444</span>
      </div>
      <div class="kpi-tile" id="kpi-timer-tile">
       <span class="data-label">20-Min Cognitive Fade Clock</span> <span class="metric-value kpi-hero-num" id="kpi-timer-display">20:00</span> <span class="kpi-sub" id="kpi-timer-state">Pre-Flight Standby · Hard Clinch at 00:00</span>
@@ -927,7 +938,7 @@ lucide.createIcons({icons});\``);if(typeof d>"u")throw new Error("`createIcons()
     <div class="section-header-row">
      <div>
       <h2 class="section-heading">Phase 1 · Pre-Flight Readiness &amp; 7-Column Risk Matrix</h2>
-      <p class="muted-copy">Complete the Decompression Chamber, verify all 5 Physiological Sensors are Green, lock Row 3 of the Risk Card, and arm NO|ROCA|NO before entering the seat.</p>
+      <p class="muted-copy">Complete the Decompression Chamber, verify all 5 Physiological Sensors are Green, lock the Day Anchor on the Risk Card, and arm NO|ROCA|NO before entering the seat.</p>
      </div>
      <span class="status-chip chip-amber" id="preflight-overall-badge">Pre-Flight Incomplete</span>
     </div>
@@ -1001,7 +1012,7 @@ lucide.createIcons({icons});\``);if(typeof d>"u")throw new Error("`createIcons()
       <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
        <div>
         <h3 class="subhead">The 7-Column Risk Calculator Card</h3>
-        <span class="data-label">Row 2 Fluid Engine scales wins · Rows 3–4 Immutable Anchor caps risk</span>
+        <span class="data-label">Live Engine scales wins · Anchor and Airlock cap risk</span>
        </div>
        <span class="status-chip chip-cyan" id="risk-anchor-badge">Anchor: $2,000.00</span>
       </div>
@@ -1019,10 +1030,10 @@ lucide.createIcons({icons});\``);if(typeof d>"u")throw new Error("`createIcons()
       </div>
       <div class="field-row">
        <div class="field-group" style="flex: 1 1 160px;">
-        <label class="field-label" for="input-start-equity">Session Start Equity (Row 3 Anchor $)</label> <input type="number" id="input-start-equity" class="input-ctrl" value="2000" min="100" step="50" oninput="onStartEquityChange(this.value)">
+        <label class="field-label" for="input-start-equity">Session Start Equity (Anchor $)</label> <input type="number" id="input-start-equity" class="input-ctrl" value="2000" min="100" step="50" oninput="onStartEquityChange(this.value)">
        </div>
        <div class="field-group" style="flex: 1 1 160px;">
-        <label class="field-label" for="input-live-equity">Current Live Equity (Row 2 Fluid $)</label> <input type="number" id="input-live-equity" class="input-ctrl" value="2000" min="0" step="10" oninput="onLiveEquityChange(this.value)">
+        <label class="field-label" for="input-live-equity">Current Live Equity (Live $)</label> <input type="number" id="input-live-equity" class="input-ctrl" value="2000" min="0" step="10" oninput="onLiveEquityChange(this.value)">
        </div>
        <button type="button" class="btn btn-primary btn-sm" onclick="lockRiskGates()">Lock Day Anchor</button>
       </div>
@@ -1037,10 +1048,10 @@ lucide.createIcons({icons});\``);if(typeof d>"u")throw new Error("`createIcons()
           <th class="num-col">A: Account</th>
           <th class="num-col">B: Max Loss (16.55%)</th>
           <th class="num-col">C: Max Win (22.2%)</th>
-          <th class="num-col">D: C-Trade (3.75%)</th>
-          <th class="num-col">E: B-Trade (5.30%)</th>
-          <th class="num-col">F: A-Trade (7.50%)</th>
-          <th class="num-col">G: A+ Skew</th>
+          <th class="num-col col-c">D: C-Trade (3.75%)</th>
+          <th class="num-col col-b">E: B-Trade (5.30%)</th>
+          <th class="num-col col-a">F: A-Trade (7.50%)</th>
+          <th class="num-col col-skew">G: A+ Skew</th>
          </tr>
         </thead>
         <tbody id="risk-card-tbody">
@@ -1695,7 +1706,7 @@ function Jd(){var a=document.querySelector("script[data-api-capabilities]")?.get
         num: `Panel 5`,
         name: `Risk Card`,
         role: `Equity Boundaries & Execution`,
-        desc: `Row 3 Anchor locked (B4 Red Line & C4 Green Zone set); fleet copier verified. Executing the written plan only — no deviation.`
+        desc: `Day Anchor locked (B4 Red Line & C4 Green Zone set); fleet copier verified. Executing the written plan only — no deviation.`
       }
     ];
 
@@ -1805,6 +1816,7 @@ function Jd(){var a=document.querySelector("script[data-api-capabilities]")?.get
       roca: { r: false, o: false, c: false, a: false },
       startEquity: 2000,
       liveEquity: 2000,
+      anchorLocked: false,
       totalCapital: 2000,
       allocationPct: 100,
       fleetAccounts: 10,
@@ -1926,6 +1938,7 @@ function Jd(){var a=document.querySelector("script[data-api-capabilities]")?.get
     function onStartEquityChange(val) {
       const num = parseFloat(val);
       appState.startEquity = Number.isFinite(num) && num >= 0 ? num : 0;
+      appState.anchorLocked = false;
       updateAllViews();
       persistState();
     }
@@ -1945,6 +1958,7 @@ function Jd(){var a=document.querySelector("script[data-api-capabilities]")?.get
         appState.liveEquity = Math.max(0, parseFloat(liveInput.value) || 0);
       }
       appState.panels.p5 = true;
+      appState.anchorLocked = true;
       updateAllViews();
       persistState();
     }
@@ -1952,6 +1966,7 @@ function Jd(){var a=document.querySelector("script[data-api-capabilities]")?.get
     function applyRiskPreset(startVal, liveVal) {
       appState.startEquity = startVal;
       appState.liveEquity = liveVal;
+      appState.anchorLocked = false;
       const startEl = document.getElementById(`input-start-equity`);
       const liveEl = document.getElementById(`input-live-equity`);
       if (startEl) startEl.value = startVal;
@@ -2001,6 +2016,7 @@ function Jd(){var a=document.querySelector("script[data-api-capabilities]")?.get
       const base = computeWorkingBase();
       appState.startEquity = base;
       appState.liveEquity = base;
+      appState.anchorLocked = false;
       const startEl = document.getElementById(`input-start-equity`);
       const liveEl = document.getElementById(`input-live-equity`);
       if (startEl) startEl.value = base;
@@ -2639,6 +2655,10 @@ function Jd(){var a=document.querySelector("script[data-api-capabilities]")?.get
       const r3B = startEq * 0.053;
       const r3A = startEq * 0.075;
 
+      // A+ Skew = A-trade + C-trade combined
+      const r2Skew = r2A + r2C;
+      const r3Skew = r3A + r3C;
+
       // Row 4 Hard Airlock Boundaries
       const redLine = startEq - r3Loss;
       const greenZone = startEq + r3Win;
@@ -2647,28 +2667,28 @@ function Jd(){var a=document.querySelector("script[data-api-capabilities]")?.get
       const tbody = document.getElementById(`risk-card-tbody`);
       if (tbody) {
         tbody.innerHTML = `
-          <tr>
-            <td><strong>Row 2 · Fluid Engine</strong><div class="kpi-sub">Dynamic scaling on live equity</div></td>
-            <td class="num-col text-cyan">${formatUsd(liveEq)}</td>
-            <td class="num-col">${formatUsd(r2Loss)}</td>
-            <td class="num-col">${formatUsd(r2Win)}</td>
-            <td class="num-col">${formatUsd(r2C)}</td>
-            <td class="num-col">${formatUsd(r2B)}</td>
-            <td class="num-col">${formatUsd(r2A)}</td>
-            <td class="num-col text-positive">Asymmetric Max</td>
-          </tr>
-          <tr>
-            <td><strong>Row 3 · Day Anchor</strong><div class="kpi-sub">Frozen at session open</div></td>
+          <tr class="${appState.anchorLocked ? 'row-muted' : ''}">
+            <td><strong>Day Anchor</strong><div class="kpi-sub">Frozen at session open · reference</div></td>
             <td class="num-col">${formatUsd(startEq)}</td>
             <td class="num-col text-error">${formatUsd(r3Loss)}</td>
             <td class="num-col text-positive">${formatUsd(r3Win)}</td>
-            <td class="num-col">${formatUsd(r3C)}</td>
-            <td class="num-col">${formatUsd(r3B)}</td>
-            <td class="num-col">${formatUsd(r3A)}</td>
-            <td class="num-col">Pinnacle Tier</td>
+            <td class="num-col col-c">${formatUsd(r3C)}</td>
+            <td class="num-col col-b">${formatUsd(r3B)}</td>
+            <td class="num-col col-a">${formatUsd(r3A)}</td>
+            <td class="num-col col-skew">${formatUsd(r3Skew)}</td>
           </tr>
           <tr>
-            <td><strong>Row 4 · Airlock Gate</strong><div class="kpi-sub">Unchangeable dollar milestones</div></td>
+            <td><strong>Live Engine</strong><div class="kpi-sub">Scales with current equity</div></td>
+            <td class="num-col text-cyan">${formatUsd(liveEq)}</td>
+            <td class="num-col">${formatUsd(r2Loss)}</td>
+            <td class="num-col">${formatUsd(r2Win)}</td>
+            <td class="num-col col-c">${formatUsd(r2C)}</td>
+            <td class="num-col col-b">${formatUsd(r2B)}</td>
+            <td class="num-col col-a">${formatUsd(r2A)}</td>
+            <td class="num-col col-skew">${formatUsd(r2Skew)}</td>
+          </tr>
+          <tr>
+            <td><strong>Airlock Gate</strong><div class="kpi-sub">Hard dollar limits</div></td>
             <td class="num-col">Locked</td>
             <td class="num-col text-error">${formatUsd(redLine)}</td>
             <td class="num-col text-positive">${formatUsd(greenZone)}–${formatUsd(greenUpper)}</td>
